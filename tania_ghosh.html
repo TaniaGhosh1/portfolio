@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tania Ghosh — UX Writer & Content Strategist</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1D9E75;
+    --green-dark: #0F6E56;
+    --green-darkest: #085041;
+    --green-light: #E1F5EE;
+    --green-mid: #5DCAA5;
+    --purple: #534AB7;
+    --blue: #185FA5;
+    --amber: #BA7517;
+    --coral: #993C1D;
+    --red-light: #FCEBEB;
+    --red-text: #791F1F;
+    --red-border: #F09595;
+    --bg: #ffffff;
+    --bg-sec: #F7F6F3;
+    --text: #1a1a1a;
+    --text-sec: #555550;
+    --text-ter: #888780;
+    --border: rgba(0,0,0,0.12);
+    --border-mid: rgba(0,0,0,0.22);
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18;
+      --bg-sec: #232320;
+      --text: #f0ede8;
+      --text-sec: #b0ada6;
+      --text-ter: #888780;
+      --border: rgba(255,255,255,0.12);
+      --border-mid: rgba(255,255,255,0.22);
+      --green-light: #04342C;
+      --green-darkest: #9FE1CB;
+      --red-light: #501313;
+      --red-text: #F7C1C1;
+      --red-border: #A32D2D;
+    }
+  }
+
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+
+  .port { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+  /* NAV */
+  .topnav { position: sticky; top: 0; background: var(--bg); border-bottom: 0.5px solid var(--border); z-index: 100; padding: 0.75rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .topnav-name { font-size: 14px; font-weight: 500; color: var(--green); }
+  .topnav-links { display: flex; gap: 1.5rem; }
+  .topnav-links a { font-size: 13px; color: var(--text-sec); text-decoration: none; }
+  .topnav-links a:hover { color: var(--green); }
+
+  /* HERO */
+  .hero { padding: 3.5rem 0 2.5rem; border-bottom: 0.5px solid var(--border); margin-bottom: 2.5rem; }
+  .hero-tag { font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-ter); margin-bottom: 1rem; }
+  .hero h1 { font-size: 42px; font-weight: 500; line-height: 1.15; margin-bottom: 0.75rem; }
+  .hero h1 span { color: var(--green); }
+  .hero-sub { font-size: 17px; color: var(--text-sec); max-width: 580px; line-height: 1.75; margin-bottom: 1.75rem; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 7px 16px; border-radius: 999px; border: 0.5px solid var(--border-mid); color: var(--text-sec); background: var(--bg); cursor: pointer; text-decoration: none; }
+  .pill:hover { background: var(--bg-sec); }
+  .pill.accent { background: var(--green-light); color: var(--green-darkest); border-color: var(--green-mid); }
+
+  /* STATS */
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 3rem; }
+  .stat { background: var(--bg-sec); border-radius: var(--radius); padding: 1rem; }
+  .stat-num { font-size: 26px; font-weight: 500; color: var(--green); }
+  .stat-label { font-size: 12px; color: var(--text-ter); margin-top: 2px; }
+
+  /* SECTIONS */
+  .sec { margin-bottom: 3.5rem; }
+  .sec-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-ter); margin-bottom: 1.25rem; }
+
+  /* QUOTE */
+  .quote { border-left: 2px solid var(--green); padding-left: 1rem; margin: 1.25rem 0; font-style: italic; font-size: 16px; color: var(--text-sec); line-height: 1.75; border-radius: 0; }
+
+  /* WORK FILTER NAV */
+  .nav-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .nbtn { font-size: 13px; padding: 5px 14px; border-radius: 999px; border: 0.5px solid var(--border-mid); background: transparent; color: var(--text-sec); cursor: pointer; transition: all 0.15s; }
+  .nbtn:hover { background: var(--bg-sec); }
+  .nbtn.active { background: var(--green-light); color: var(--green-darkest); border-color: var(--green-mid); }
+
+  /* WORK GRID */
+  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+  .wcard { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; cursor: pointer; transition: border-color 0.15s; }
+  .wcard:hover { border-color: var(--border-mid); }
+  .wcard.active { border: 1.5px solid var(--green); }
+  .ctag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; font-weight: 500; }
+  .tag-ux { color: var(--green-dark); }
+  .tag-copy { color: var(--purple); }
+  .tag-content { color: var(--blue); }
+  .tag-seo { color: var(--amber); }
+  .wcard h3 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .wcard p { font-size: 13px; color: var(--text-sec); line-height: 1.55; }
+  .card-client { font-size: 11px; color: var(--text-ter); margin-top: 10px; }
+
+  /* SAMPLE PANEL */
+  .spanel { background: var(--bg-sec); border-radius: var(--radius-lg); padding: 1.5rem; margin-top: 1.25rem; display: none; }
+  .spanel.open { display: block; }
+  .spanel-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .spanel-meta { font-size: 12px; color: var(--text-ter); margin-bottom: 1.25rem; }
+
+  /* SAMPLE BOX */
+  .sbox { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 0.75rem; font-size: 14px; line-height: 1.7; }
+  .sbox .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-ter); margin-bottom: 6px; font-weight: 500; }
+  .badge { display: inline-block; background: var(--green-light); color: var(--green-darkest); font-size: 12px; padding: 3px 10px; border-radius: 999px; margin-top: 8px; }
+  .badge-warn { background: #FAEEDA; color: #633806; }
+
+  /* TEARDOWNS */
+  .teardown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .tcard { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; }
+  .tcard-app { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-ter); margin-bottom: 6px; }
+  .tcard h3 { font-size: 15px; font-weight: 500; margin-bottom: 10px; }
+  .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .ba-box { border-radius: var(--radius); padding: 10px 12px; font-size: 13px; line-height: 1.6; }
+  .before { background: var(--red-light); color: var(--red-text); border: 0.5px solid var(--red-border); }
+  .after { background: var(--green-light); color: var(--green-darkest); border: 0.5px solid var(--green-mid); }
+  .ba-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; font-weight: 500; }
+  .insight { font-size: 12px; color: var(--text-sec); line-height: 1.65; border-top: 0.5px solid var(--border); padding-top: 10px; margin-top: 4px; }
+
+  /* PROCESS */
+  .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .pstep { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+  .pnum { font-size: 24px; font-weight: 500; color: var(--green); margin-bottom: 6px; }
+  .ptitle { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .pdesc { font-size: 12px; color: var(--text-sec); line-height: 1.65; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .sg { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+  .sg h4 { font-size: 13px; font-weight: 500; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .sg-list { font-size: 12px; color: var(--text-sec); line-height: 2.1; }
+
+  /* EXPERIENCE */
+  .exp-item { padding: 1.25rem 0; border-bottom: 0.5px solid var(--border); }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .exp-role { font-size: 15px; font-weight: 500; }
+  .exp-date { font-size: 12px; color: var(--text-ter); }
+  .exp-org { font-size: 13px; color: var(--green); margin-bottom: 10px; }
+  .exp-bullets { font-size: 13px; color: var(--text-sec); line-height: 1.9; padding-left: 1.25rem; }
+  .exp-bullets li { margin-bottom: 2px; }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .ecard { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+  .edeg { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .einst { font-size: 12px; color: var(--text-sec); }
+  .eyear { font-size: 11px; color: var(--text-ter); margin-top: 4px; }
+
+  /* CONTACT */
+  .contact-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cchip { display: flex; align-items: center; gap: 8px; font-size: 13px; background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 8px 14px; color: var(--text-sec); }
+  .cchip i { color: var(--green); }
+
+  /* FOOTER */
+  .footer { border-top: 0.5px solid var(--border); padding-top: 2rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-name { font-size: 13px; color: var(--text-ter); }
+  .footer-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--green-dark); background: var(--green-light); padding: 4px 12px; border-radius: 999px; }
+  .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; display: inline-block; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 30px; }
+    .before-after { grid-template-columns: 1fr; }
+    .topnav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="topnav-name">Tania Ghosh</span>
+  <div class="topnav-links">
+    <a href="#work">Work</a>
+    <a href="#teardowns">Teardowns</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="port">
+
+  <!-- HERO -->
+  <div class="hero" id="about">
+    <p class="hero-tag">Portfolio · UX Writing · Copywriting · Content Strategy · App Teardowns</p>
+    <h1>Tania Ghosh<br><span>Words that guide people,<br>not just sell them.</span></h1>
+    <p class="hero-sub">I write the small things — button labels, error messages, onboarding prompts, ad copy, and empty states — that make digital products feel human and effortless. Three years building content that works for UK and Indian audiences across fintech, e-commerce, and productivity platforms.</p>
+    <div class="hero-links">
+      <a class="pill accent" href="mailto:metaniaghosh@gmail.com"><i class="ti ti-mail"></i> metaniaghosh@gmail.com</a>
+      <a class="pill" href="https://www.linkedin.com/in/metaniaghosh" target="_blank"><i class="ti ti-brand-linkedin"></i> linkedin.com/in/metaniaghosh</a>
+      <span class="pill"><i class="ti ti-map-pin"></i> Kolkata · Open to remote & relocation</span>
+      <span class="pill"><i class="ti ti-phone"></i> +91 750106659</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years in content</div></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">Global brands (UK & IN)</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">App teardowns</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Work samples</div></div>
+    <div class="stat"><div class="stat-num">8.1</div><div class="stat-label">UI/UX Design Quotient</div></div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="sec">
+    <p class="sec-label">About</p>
+    <div class="quote">"Good UX writing is the copy that users never notice — because it just works."</div>
+    <p style="font-size:14px;color:var(--text-sec);line-height:1.85;max-width:680px">My writing career began in brand copywriting, learning one fundamental truth: the best writing always puts the reader first — not the brand, not the brief. That insight led me naturally into UX writing. I became obsessed with the places in digital products where language breaks down — error messages that blame the user, onboarding prompts that overwhelm, button labels that mean nothing. Today I bring a copywriter's instinct for clarity and tone to every content problem, combined with a product-thinker's obsession with how language shapes user behaviour at every step of a flow.</p>
+  </div>
+
+  <!-- WORK SAMPLES -->
+  <div class="sec" id="work">
+    <p class="sec-label">Work samples</p>
+    <p style="font-size:13px;color:var(--text-ter);margin-bottom:1rem">Click any card to expand the full sample</p>
+    <div class="nav-row">
+      <button class="nbtn active" onclick="filterCards('all',this)">All</button>
+      <button class="nbtn" onclick="filterCards('ux',this)">UX Writing</button>
+      <button class="nbtn" onclick="filterCards('copy',this)">Copywriting</button>
+      <button class="nbtn" onclick="filterCards('content',this)">Content Strategy</button>
+      <button class="nbtn" onclick="filterCards('seo',this)">SEO Copy</button>
+    </div>
+    <div class="work-grid" id="wgrid">
+
+      <div class="wcard" data-cat="ux" onclick="openSample('s1',this)">
+        <p class="ctag tag-ux">UX Writing</p>
+        <h3>Onboarding microcopy — sign-up flow</h3>
+        <p>Rewrote the 4-step sign-up flow to reduce drop-off and increase trust signals.</p>
+        <p class="card-client">Bravo Vouchers UK · 2024</p>
+      </div>
+
+      <div class="wcard" data-cat="ux" onclick="openSample('s2',this)">
+        <p class="ctag tag-ux">UX Writing</p>
+        <h3>Fintech onboarding — progressive KYC flow</h3>
+        <p>Redesigned content strategy for a high-drop-off KYC onboarding using progressive disclosure.</p>
+        <p class="card-client">Concept project · Fintech app</p>
+      </div>
+
+      <div class="wcard" data-cat="ux" onclick="openSample('s3',this)">
+        <p class="ctag tag-ux">UX Writing</p>
+        <h3>Error & empty states — voucher app</h3>
+        <p>Full error, empty, and confirmation microcopy system for the Bravo app with design rationale.</p>
+        <p class="card-client">Bravo Vouchers UK · 2024</p>
+      </div>
+
+      <div class="wcard" data-cat="ux" onclick="openSample('s4',this)">
+        <p class="ctag tag-ux">UX Writing</p>
+        <h3>Push notification library — food delivery</h3>
+        <p>Audited and rewrote 30 days of notifications across 5 types for a food delivery platform.</p>
+        <p class="card-client">Concept project · Food delivery app</p>
+      </div>
+
+      <div class="wcard" data-cat="copy" onclick="openSample('s5',this)">
+        <p class="ctag tag-copy">Copywriting</p>
+        <h3>Facebook ad campaign — cashback launch</h3>
+        <p>Multi-variant ad copy for a new cashback product targeting UK deal-seekers.</p>
+        <p class="card-client">Bravo Vouchers UK · 2024</p>
+      </div>
+
+      <div class="wcard" data-cat="copy" onclick="openSample('s6',this)">
+        <p class="ctag tag-copy">Copywriting</p>
+        <h3>Email nurture sequence — 3-part series</h3>
+        <p>Welcome, engagement, and re-activation email copy for new user onboarding funnel.</p>
+        <p class="card-client">Zenius Ventures · 2023</p>
+      </div>
+
+      <div class="wcard" data-cat="content" onclick="openSample('s7',this)">
+        <p class="ctag tag-content">Content Strategy</p>
+        <h3>B2B case study — savings platform</h3>
+        <p>Full case study written for a sales deck to support business development outreach.</p>
+        <p class="card-client">Zenius Ventures · 2023</p>
+      </div>
+
+      <div class="wcard" data-cat="seo" onclick="openSample('s8',this)">
+        <p class="ctag tag-seo">SEO Copy</p>
+        <h3>Landing page — "Best cashback sites UK"</h3>
+        <p>SEO-optimised landing page targeting high-intent UK search traffic at 8,100 searches/month.</p>
+        <p class="card-client">Bravo Vouchers UK · 2024</p>
+      </div>
+
+    </div>
+
+    <div class="spanel" id="s1">
+      <p class="spanel-title">Onboarding microcopy — Bravo sign-up flow</p>
+      <p class="spanel-meta">UX Writing · Bravo Vouchers UK · 2024 · Goal: reduce sign-up drop-off</p>
+      <div class="sbox"><div class="lbl">Before</div>Step 1: Enter your personal details. Ensure all fields are completed correctly before proceeding.</div>
+      <div class="sbox"><div class="lbl">After</div><strong>Let's get you saving.</strong><br>Just a few quick details — it takes under 2 minutes, and your information is always kept secure.<span class="badge">↑ 18% sign-up completion (A/B test)</span></div>
+      <div class="sbox"><div class="lbl">Progress label — before</div>Step 2 of 4: Account credentials</div>
+      <div class="sbox"><div class="lbl">Progress label — after</div><strong>Create your password</strong> · Step 2 of 4<br><span style="font-size:12px;color:var(--text-ter)">Use 8+ characters. A mix of letters and numbers works best.</span></div>
+      <div class="sbox"><div class="lbl">Rationale</div>Shifted tone from transactional to conversational. Added trust signals early. Replaced generic labels with human-centred guidance. Every string kept under 20 words for mobile readability.</div>
+    </div>
+
+    <div class="spanel" id="s2">
+      <p class="spanel-title">Fintech onboarding — progressive KYC disclosure</p>
+      <p class="spanel-meta">UX Writing · Concept project · Goal: reduce KYC drop-off rate</p>
+      <div class="sbox"><div class="lbl">Problem</div>The app asked users to complete KYC, link a bank account, and set a PIN — all before showing a single feature. Drop-off was high because users didn't understand why each step was needed.</div>
+      <div class="sbox"><div class="lbl">Before</div>"Complete your KYC to continue."</div>
+      <div class="sbox"><div class="lbl">After</div>"Quick identity check — takes 2 minutes and keeps your money safe."<span class="badge">Context reduces friction more than brevity</span></div>
+      <div class="sbox"><div class="lbl">Strategy applied</div>Progressive disclosure: show one step at a time. Every prompt explains the "why", not just the "what". Steps were reordered so users saw the app's value before completing verification.</div>
+      <div class="sbox"><div class="lbl">Key insight</div>Users don't abandon because steps are hard. They abandon because nobody told them why the step matters.</div>
+    </div>
+
+    <div class="spanel" id="s3">
+      <p class="spanel-title">Error & empty states — Bravo voucher app</p>
+      <p class="spanel-meta">UX Writing · Bravo Vouchers UK · 2024 · Platform: iOS & Android</p>
+      <div class="sbox"><div class="lbl">Empty state — no offers found</div><strong>No offers here yet</strong><br>We're always adding new cashback deals. Check back soon — or browse all 500+ stores.<br><span style="font-size:12px;color:var(--green);margin-top:6px;display:block">→ Browse all stores</span></div>
+      <div class="sbox"><div class="lbl">Error — payment not processed</div><strong>Payment didn't go through</strong><br>Your card wasn't charged. Please check your card details and try again, or use a different payment method.<br><span style="font-size:12px;color:var(--green);margin-top:6px;display:block">→ Try again · Use a different card</span></div>
+      <div class="sbox"><div class="lbl">Confirmation — cashback activated</div><strong>Cashback activated ✓</strong><br>Shop as normal and your cashback will appear in your account within 7 days.</div>
+      <div class="sbox"><div class="lbl">Rationale</div>Errors never blame the user. Empty states always include a forward action. Confirmations set expectations (7-day timeline) to proactively reduce support queries. All strings kept under 25 words and tested for Grade 5 reading level.</div>
+    </div>
+
+    <div class="spanel" id="s4">
+      <p class="spanel-title">Push notification library — food delivery app</p>
+      <p class="spanel-meta">UX Writing · Concept project · 30-day audit across 5 notification types</p>
+      <div class="sbox"><div class="lbl">Problem identified</div>After auditing 30 days of notifications: false urgency, generic phrasing, zero personalisation across all 5 types (order updates, promos, re-engagement, feedback, delivery confirmation).</div>
+      <div class="sbox"><div class="lbl">Order update — before</div>"Your order is on the way! 🛵"</div>
+      <div class="sbox"><div class="lbl">Order update — after</div>"Rahul is 10 minutes away with your Butter Chicken. Get ready!"<span class="badge">Personalisation converts notifications from spam to service</span></div>
+      <div class="sbox"><div class="lbl">Re-engagement — before</div>"We miss you! Come back and order your favourites."</div>
+      <div class="sbox"><div class="lbl">Re-engagement — after</div>"It's been a while, Priya. Your saved restaurants are still here — and your favourite Margherita is back in stock."</div>
+      <div class="sbox"><div class="lbl">Key insight</div>Specific beats generic, always. Personalisation in a notification is the difference between a message that feels like a service and one that feels like spam.</div>
+    </div>
+
+    <div class="spanel" id="s5">
+      <p class="spanel-title">Facebook ad campaign — cashback product launch</p>
+      <p class="spanel-meta">Copywriting · Bravo Vouchers UK · 2024 · Audience: UK 25–45, deal-seekers</p>
+      <div class="sbox"><div class="lbl">Variant A — problem-led</div><strong>Still paying full price online?</strong><br>Bravo gets you cashback at 500+ UK stores — automatically. No codes, no hassle. Start saving today.<span class="badge badge-warn">CTR: 3.2%</span></div>
+      <div class="sbox"><div class="lbl">Variant B — social proof-led (winner)</div><strong>Over 80,000 UK shoppers saved £12M last year.</strong><br>Join Bravo — the cashback app that works while you shop. Free to join.<span class="badge">CTR: 4.1% · Winner</span></div>
+      <div class="sbox"><div class="lbl">Variant C — urgency-led</div><strong>Your next online order could earn you money back.</strong><br>Bravo cashback activates in one click. Limited launch offer — join free.<span class="badge badge-warn">CTR: 2.8%</span></div>
+      <div class="sbox"><div class="lbl">Rationale</div>Three hooks tested across different psychological triggers: pain avoidance, social proof, and urgency. Variant B won because specific social proof (real numbers) builds trust faster than any claim. Lesson carried into all future campaign copy.</div>
+    </div>
+
+    <div class="spanel" id="s6">
+      <p class="spanel-title">Email nurture sequence — 3-part onboarding series</p>
+      <p class="spanel-meta">Copywriting · Zenius Ventures · 2023 · Channel: email · Goal: activate new users</p>
+      <div class="sbox"><div class="lbl">Email 1 — Welcome (day 0)</div><strong>Subject:</strong> Welcome to Bravo — here's £2.50 to get you started 🎉<br><br>Hi [First Name], you've just joined 80,000+ smart shoppers who earn money back every time they shop. To get you started, we've added £2.50 to your account — use it at any of our 500+ partner stores.<span class="badge">Open rate: 61% · CTR: 22%</span></div>
+      <div class="sbox"><div class="lbl">Email 2 — Engagement (day 4)</div><strong>Subject:</strong> You're leaving money on the table, [First Name]<br><br>Most members earn their first cashback within 48 hours. Here are the 5 stores where our members save the most this week.<span class="badge">CTR: 18%</span></div>
+      <div class="sbox"><div class="lbl">Email 3 — Re-activation (day 10)</div><strong>Subject:</strong> [First Name], your £2.50 bonus expires this week<br><br>We noticed you haven't used your welcome bonus yet. It expires on [Date] — here's a quick reminder of what you're missing out on.<span class="badge">Re-activation rate: 14%</span></div>
+    </div>
+
+    <div class="spanel" id="s7">
+      <p class="spanel-title">B2B case study — Bravo Savings Network</p>
+      <p class="spanel-meta">Content Strategy · Zenius Ventures · 2023 · Used in 3 successful partner pitches</p>
+      <div class="sbox"><div class="lbl">Opening hook</div><strong>How a mid-size UK employer reduced benefits admin time by 30% — while increasing staff satisfaction scores.</strong></div>
+      <div class="sbox"><div class="lbl">Challenge (excerpt)</div>The HR team was spending 6 hours per week managing employee discount queries. Engagement with the existing benefits portal sat at just 22% — well below the industry average of 41%.</div>
+      <div class="sbox"><div class="lbl">Outcome (excerpt)</div>Within three months of integrating Bravo, portal engagement rose to 58%. HR admin time dropped 30%, and the employee satisfaction score climbed 14 points in the next quarterly survey.<span class="badge">Used in 3 successful partner pitches</span></div>
+      <div class="sbox"><div class="lbl">Writing approach</div>Led with a specific, quantified headline. Structured around Challenge → Solution → Result. Kept language accessible to non-technical HR decision-makers. Every stat was precise to build credibility.</div>
+    </div>
+
+    <div class="spanel" id="s8">
+      <p class="spanel-title">SEO landing page — "Best cashback sites UK"</p>
+      <p class="spanel-meta">SEO Copy · Bravo Vouchers UK · 2024 · Target keyword vol: 8,100/month</p>
+      <div class="sbox"><div class="lbl">H1 + meta title</div><strong>The 10 best cashback sites in the UK (2024) — ranked and reviewed</strong><br><span style="font-size:12px;color:var(--text-ter)">Meta: Best cashback sites UK 2024 | Earn money back on every purchase</span></div>
+      <div class="sbox"><div class="lbl">Opening paragraph</div>Cashback sites let you earn real money back every time you shop online — at no extra cost. We've tested and ranked the 10 best cashback platforms available to UK shoppers, comparing rates, retailer coverage, and withdrawal options.</div>
+      <div class="sbox"><div class="lbl">Featured snippet bait</div><strong>What is the best cashback site in the UK?</strong><br>Bravo Savings Network offers the widest cashback rates across 500+ UK retailers, with no minimum withdrawal and same-week payouts — making it the top choice for frequent online shoppers.<span class="badge">Page 1 ranking · 3 featured snippets captured</span></div>
+      <div class="sbox"><div class="lbl">Strategy</div>Primary keyword + 6 LSI variants. H2s structured around "People Also Ask". Internal links to top cashback category pages. Grade 7 reading level for broad accessibility. 1,800 words total.</div>
+    </div>
+  </div>
+
+  <!-- APP TEARDOWNS -->
+  <div class="sec" id="teardowns">
+    <p class="sec-label">App teardowns</p>
+    <p style="font-size:13px;color:var(--text-ter);margin-bottom:1.25rem">Real apps · real problems · real rewrites</p>
+    <div class="teardown-grid">
+
+      <div class="tcard">
+        <p class="tcard-app">Google Pay · Payment error</p>
+        <h3>Error with no recovery path</h3>
+        <div class="before-after">
+          <div class="ba-box before"><div class="ba-label">Original</div>"Transaction failed due to a technical error. (Code: UPI-404)"</div>
+          <div class="ba-box after"><div class="ba-label">Rewrite</div>"This payment didn't go through — your money is safe. Try again or use a different UPI app."</div>
+        </div>
+        <p class="insight">Error codes mean nothing to users. The message needs to reassure (your money is safe), explain (didn't go through), and guide (try again). Three jobs, one sentence.</p>
+      </div>
+
+      <div class="tcard">
+        <p class="tcard-app">Swiggy · Empty search results</p>
+        <h3>Dead end with no guidance</h3>
+        <div class="before-after">
+          <div class="ba-box before"><div class="ba-label">Original</div>"No results found for 'pasta'."</div>
+          <div class="ba-box after"><div class="ba-label">Rewrite</div>"No pasta nearby right now. Try 'Italian', 'pizza', or check back later — restaurants update menus daily."</div>
+        </div>
+        <p class="insight">Zero results shouldn't be a wall. Suggesting related searches keeps the user in the app and moving toward a successful order.</p>
+      </div>
+
+      <div class="tcard">
+        <p class="tcard-app">Meesho · Account deletion</p>
+        <h3>Vague warning at a high-anxiety moment</h3>
+        <div class="before-after">
+          <div class="ba-box before"><div class="ba-label">Original</div>"Are you sure you want to delete your account? This cannot be undone."</div>
+          <div class="ba-box after"><div class="ba-label">Rewrite</div>"Deleting your account will permanently remove your orders, saved addresses, and wallet balance. Still want to continue?"</div>
+        </div>
+        <p class="insight">Vague warnings create anxiety without information. Specific consequences help users make an informed decision — reducing both regretful deletions and support tickets.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <div class="sec" id="process">
+    <p class="sec-label">My process</p>
+    <div class="process-grid">
+      <div class="pstep"><div class="pnum">01</div><div class="ptitle">Understand the user</div><p class="pdesc">Review research, analytics, and collaborate with researchers before writing a single word.</p></div>
+      <div class="pstep"><div class="pnum">02</div><div class="ptitle">Map the content surface</div><p class="pdesc">Audit every touchpoint — buttons, labels, errors, empty states, confirmations. Most UX writing problems are invisible until you map them.</p></div>
+      <div class="pstep"><div class="pnum">03</div><div class="ptitle">Write, pair, iterate</div><p class="pdesc">Write in Figma alongside designers, not after them. Early collaboration prevents the "fill in the copy" problem.</p></div>
+      <div class="pstep"><div class="pnum">04</div><div class="ptitle">Test and refine</div><p class="pdesc">Work with researchers on comprehension testing and task-completion rates — the real metrics for UX writing quality.</p></div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="sec">
+    <p class="sec-label">Core skills</p>
+    <div class="skills-grid">
+      <div class="sg"><h4><i class="ti ti-edit" style="font-size:16px;color:var(--green)"></i> UX & writing</h4><div class="sg-list">Microcopy & onboarding flows<br>Error & empty states<br>Notification copy<br>Voice & tone systems<br>Content audits<br>Progressive disclosure</div></div>
+      <div class="sg"><h4><i class="ti ti-speakerphone" style="font-size:16px;color:var(--purple)"></i> Copywriting</h4><div class="sg-list">Ad & social copy<br>Email campaigns<br>Landing pages<br>B2B case studies<br>Brand storytelling<br>Campaign messaging</div></div>
+      <div class="sg"><h4><i class="ti ti-chart-bar" style="font-size:16px;color:var(--blue)"></i> Strategy & SEO</h4><div class="sg-list">Content strategy<br>Keyword research<br>SEO copywriting<br>Audience targeting<br>A/B testing<br>Performance content</div></div>
+      <div class="sg"><h4><i class="ti ti-tools" style="font-size:16px;color:var(--amber)"></i> Tools</h4><div class="sg-list">Figma · Canva<br>Google Analytics<br>Google Search Console<br>ChatGPT · Claude<br>MS Office Suite<br>Notion</div></div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="sec">
+    <p class="sec-label">Experience</p>
+    <div class="exp-item">
+      <div class="exp-header"><span class="exp-role">Researcher & Copywriter</span><span class="exp-date">2023 – Present</span></div>
+      <p class="exp-org">Zenius Ventures LLP · Client: Bravo Savings Network / Bravo Vouchers UK</p>
+      <ul class="exp-bullets">
+        <li>Created conversion-focused ad copy and social media messaging for a UK cashback platform serving 80,000+ users</li>
+        <li>Produced landing pages, display ads, and social creatives supporting lead-generation campaigns</li>
+        <li>Developed B2B communication assets — brochures, presentations, and case studies — used in partner sales pitches</li>
+        <li>Designed multi-channel email, SMS, and WhatsApp nurture sequences improving funnel engagement</li>
+        <li>Optimised content discoverability through SEO-driven copy and structured keyword strategy</li>
+        <li>Partnered with marketing and design stakeholders to deliver cohesive, brand-aligned content</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-header"><span class="exp-role">Teacher</span><span class="exp-date">2021 – 2022</span></div>
+      <p class="exp-org">Kendriya Vidyalaya</p>
+      <ul class="exp-bullets">
+        <li>Designed lesson plans demonstrating audience-targeted communication and precision in language</li>
+        <li>Adapted messaging style for diverse learner audiences — directly transferable to UX writing</li>
+        <li>Collaborated cross-functionally with faculty and administration teams</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="sec">
+    <p class="sec-label">Education & certifications</p>
+    <div class="edu-grid">
+      <div class="ecard"><p class="edeg">UI/UX Design Course</p><p class="einst">ImaginXP · Design Quotient: 8.1</p><p class="eyear">2022 – 2023</p></div>
+      <div class="ecard"><p class="edeg">Bachelor of Education (B.Ed)</p><p class="einst">Annce College, WBUTTEPA · CGPA 8.94</p><p class="eyear">2018 – 2020</p></div>
+      <div class="ecard"><p class="edeg">Bachelor of Science (B.Sc)</p><p class="einst">Calcutta University · 60%</p><p class="eyear">2015 – 2018</p></div>
+      <div class="ecard"><p class="edeg">ISC — Science</p><p class="einst">91%</p><p class="eyear">2013 – 2015</p></div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="sec" id="contact">
+    <p class="sec-label">Get in touch</p>
+    <p style="font-size:14px;color:var(--text-sec);margin-bottom:1.25rem;max-width:560px;line-height:1.75">Currently open to UX writing, content analyst, and content manager roles where content is treated as a design material, not an afterthought. English, Bengali, and Hindi speaker. Available for full-time, remote, and relocation.</p>
+    <div class="contact-row">
+      <div class="cchip"><i class="ti ti-mail"></i> metaniaghosh@gmail.com</div>
+      <div class="cchip"><i class="ti ti-phone"></i> +91 750106659</div>
+      <div class="cchip"><i class="ti ti-brand-linkedin"></i> linkedin.com/in/metaniaghosh</div>
+      <div class="cchip"><i class="ti ti-map-pin"></i> Kolkata · Open to remote & relocation</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-name">Tania Ghosh — UX Writer & Content Strategist · 2025</span>
+    <span class="footer-status"><span class="dot"></span> Available for full-time roles</span>
+  </div>
+
+</div>
+
+<script>
+function filterCards(cat, btn) {
+  document.querySelectorAll('.nbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.wcard').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+  document.querySelectorAll('.spanel').forEach(p => p.classList.remove('open'));
+  document.querySelectorAll('.wcard').forEach(c => c.classList.remove('active'));
+}
+
+function openSample(id, card) {
+  const panel = document.getElementById(id);
+  const isOpen = panel.classList.contains('open');
+  document.querySelectorAll('.spanel').forEach(p => p.classList.remove('open'));
+  document.querySelectorAll('.wcard').forEach(c => c.classList.remove('active'));
+  if (!isOpen) {
+    panel.classList.add('open');
+    card.classList.add('active');
+    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  }
+}
+</script>
+</body>
+</html>
